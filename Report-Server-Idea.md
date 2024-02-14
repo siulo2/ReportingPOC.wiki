@@ -6,14 +6,14 @@
 - to generate:
   - no parameter, use `GET`: `GET /report/xxx?format=xxx` (the URI returned in RDLC submission), where fff=`pdf`|`excel`|`word`
   - with parameters, use `POST /report/xxx?format=xxx`, body is a JSON with parameters such as:
-```json
-{ 
-  "parameters":
-  [{"name": "start_date", "value": "2020-08-20", "type": "date"},
-   {"name": "end_date", "value": "2020-12-20", "type": "date"},
-   {"name": "return_count", "value": "80", "type": "number"}]
-}
-```
+    ```json
+    { 
+      "parameters":
+      [{"name": "start_date", "value": "2020-08-20", "type": "date"},
+       {"name": "end_date", "value": "2020-12-20", "type": "date"},
+       {"name": "return_count", "value": "80", "type": "number"}]
+    }
+    ```
 - async
   - respond `202 Accepted` with a check code, body is a json: `{ report-id: xxxx }`, usually xxxx is a UUID.
   - client later GET with the check code: `GET /report/xxxx`
